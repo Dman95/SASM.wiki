@@ -24,7 +24,7 @@ To set value to variable or register you should enter "p" before assignment oper
   
 ## Implementation: 
 ### Windows 
-As NASM compiler used nasm 2.10.05, run under Cygwin included in SASM, as linker - gcc 4.6.2. Also SASM contains gdb debugger from MinGW and "io.inc" macro library. On Windows SASM is ready for work immediately after installation. 
+As NASM compiler used nasm 2.11.02, as linker - gcc 4.6.2. Also SASM contains gdb debugger from MinGW and "io.inc" macro library. On Windows SASM is ready for work immediately after installation. 
 ### Linux 
 For correct working on Linux must be installed next packages: nasm, gcc, gdb (for debugging). 
   
