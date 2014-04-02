@@ -2,7 +2,8 @@ SASM (SimpleASM) - simple Open Source crossplatform IDE for NASM assembly langua
 In SASM you can easily develop and execute programs, written in NASM assembly language. Enter code in form and simply run your program. Enter your input data in "Input" docking field. In "Output" field you can see the result of the execution of the program. Wherein all messages and compilation errors will be shown in the form on the bottom. You can save source or already compiled (exe) code of your program to file and load your programs from file. 
 SASM supports working with many opened projects – new files are opened and created in new tabs. At the exit from SASM current set of opened files saved. At the next start you can restore previous session. In settings you can set font, color scheme and initial text. SASM is translated into Russian and English. All dialog windows in SASM is docking - you can choose one of many variants of their position. 
 Standard "Edit" menu extended with abilities to comment/uncomment piece of source code and to create/delete indent with 4 spaces (Tab/Shift+Tab). 
-Starting with version 2.2 it is possible to reassign the hotkeys. File with them located on the path "Linux/share/sasm/keys.ini" ("/usr/share/sasm/keys.ini" if SASM was installed) in Linux and on the path "Windows/keys.ini" in Windows. 
+Starting with version 2.2 it is possible to reassign the hotkeys. File with them located on the path "Linux/share/sasm/keys.ini" ("/usr/share/sasm/keys.ini" if SASM was installed) in Linux and on the path "Windows/keys.ini" in Windows.
+Starting with version 2.3 SASM supports 2 modes - x64 and x86. You can choose mode in settings on "Build" tab. "io.inc" macro library works with both modes. Also there you can change assembler and linker options.
   
 ## "io.inc" macro library 
 SASM includes crossplatform input/output library "io.inc". It contains I/O macro and 2 additional macro: CMAIN - entry point and CEXTERN for invoking functions, located in C language libraries ("CEXTERN printf" for example). Definitions of all macro you will see on SASM site: http://dman95.github.io/SASM/
@@ -24,14 +25,14 @@ To set value to variable or register you should enter "p" before assignment oper
   
 ## Implementation: 
 ### Windows 
-As NASM compiler used nasm 2.11.02, as linker - gcc 4.6.2. Also SASM contains gdb debugger from MinGW and "io.inc" macro library. On Windows SASM is ready for work immediately after installation. 
+As NASM compiler used nasm 2.11.02, as linker - gcc 4.6.2 from MinGW (gcc 4.8.1 from MinGW64 in x64 mode). Also SASM contains gdb debugger from MinGW and "io.inc" macro library. On Windows SASM is ready for work immediately after installation. 
 ### Linux 
 For correct working on Linux must be installed next packages: nasm, gcc, gdb (for debugging). 
   
 ## Warnings: 
 If you have something does not work, check the following items: 
 1)    Program enter point should be marked with global label _main (in Windows) or main (in Linux) or CMAIN from "io.inc" (see initial text). 
-2)    Before debugging make all functions formed frames (mov ebp, esp). This rule should be done for all functions, including main. if this condition is not met, the correct work of the debugger is not guaranteed. 
+2)    Before debugging make all functions formed frames (mov ebp, esp or mov rbp, rsp). This rule should be done for all functions, including main. if this condition is not met, the correct work of the debugger is not guaranteed. 
 3)    If something still does not work, but worked before, try to use the "Reset all" button in the settings on the "Common" tab. 
   
 Wishes and reports send to e-mail: Dman1095@gmail.com or left on GitHub issues. 
