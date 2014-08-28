@@ -38,7 +38,7 @@ To set value to variable or register you should enter "p" before assignment oper
 ## Implementation: 
 ### Windows 
 As NASM compiler used nasm 2.11.02, as linker - gcc 4.6.2 from MinGW (gcc 4.8.1 from MinGW64 in x64 mode) or ld 2.22 from MinGW (ld 2.23.2 from MinGW64 in x64 mode). 
-Also SASM 3.0 and greater contains fasm 1.71.17 and gas 2.23.1 from MinGW (gas 2.23.2 from MinGW64). 
+Also SASM 3.0 and greater contains fasm 1.71.21 and gas 2.23.1 from MinGW (gas 2.23.2 from MinGW64). 
 Also SASM contains gdb debugger from MinGW and "io.inc" macro library. 
 On Windows SASM is ready for work immediately after installation.
 ### Linux 
