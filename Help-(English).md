@@ -43,13 +43,70 @@ Also SASM contains gdb debugger from MinGW and "io.inc" macro library.
 On Windows SASM is ready for work immediately after installation.
 ### Linux 
 For correct working on Linux must be installed next packages: nasm or gas (if you will use they, fasm already included in SASM), gcc, gdb (for debugging). 
+
+
+## Building system settings: 
+SASM has flexible program building system. In addition to standard mode settings and assemblers, you can specify the path to the assembler and the linker and their options manually. 
+
+All settings are specified on "Build" tab. 
+
+Paths to the assembler and the linker are specified in according fields. 
+
+Check the "Disable linking" is used when building a program to run the linker is not necessary: the assembler generates an executable file. It may be useful, for example, in one mode in FASM below.
+
+In the "Assembly options" and "Linking options" fields you can specify options, passed assembler and linker respectively. In options you can specify string variables, which will be replaced with the names of the respective files. 
+
+Let's consider such variables: 
+
+$SOURCE$ - Input file with source code
+
+$LSTOUTPUT$ - Output file - assembler listing for debugging purposes
+
+$PROGRAM.OBJ$ - Output object file
+
+$MACRO.OBJ$ - File needed to NASM macro library "io.inc"
+
+$PROGRAM$ - Output executable file
+
+Thus, by setting options on the "Build" tab, you can change the assembler and the linker as well as set different build configurations. 
+
+### Linker additional configurations:
+ 
+Sometimes it is necessary to use the ld linker instead of gcc (for example, to compile the program with start entry point). In Windows, it is needed to replace the end of the path to the linker from "MinGW/bin/gcc.exe" to "MinGW/mingw32/bin/ld.exe" (or "MinGW64/bin/gcc.exe" to "MinGW64/x86_64-w64-mingw32/bin/ld.exe" for 64-bit mode). In Linux, just replace "gcc" to "ld". This linker options should be replaced by "$PROGRAM.OBJ$ -g -o $PROGRAM$". 
+
+### Assembler additional configurations: 
+We describe the configuration in the table. The first column shows configuration's assembler. The second - assembly options. Third - linker (standard gcc with its options, the above ld, disable linking, link.exe for MASM with the appropriate options). If the text is enclosed in braces, you can choose any one of the separated by a vertical bar. 
+
+Assembler Assembly options Linker
+
+NASM "-g -f {win32|win64|elf} $SOURCE$ -l $LSTOUTPUT$ -o $PROGRAM.OBJ$" {gcc|ld}
+
+GAS "$SOURCE$ -o $PROGRAM.OBJ$ --{32|64} -a=$LSTOUTPUT$" {gcc|ld}
+
+FASM "$SOURCE$ $PROGRAM.OBJ$ -s $LSTOUTPUT$" {gcc|ld}
+
+FASM "$SOURCE$ $PROGRAM$ -s $LSTOUTPUT$" Disable linking
+
+MASM "/nologo /Sn /Sa /c /coff /Fo$PROGRAM.OBJ$ /Fl$LSTOUTPUT$ $SOURCE$" link.exe
   
-## Warnings: 
+
+## Troubleshooting: 
 If you have something does not work, check the following items: 
+
 1)    If gcc used as a linker, then the program entry point should be marked with global label _main (Windows) or main (Linux) or CMAIN from "io.inc" (see initial text). Otherwise entry point should be marked with start label. 
-2)    Before debugging make all functions formed frames (mov ebp, esp or mov rbp, rsp). This rule should be done for all functions, including main. If this condition is not met, the correct work of the debugger is not guaranteed. 
-3)    Program code should be contained only in ".text" section (".code" for MASM). If this condition is not met, the correct work of the debugger is not guaranteed. 
-4)    If something still does not work, but worked before, try to use the "Reset all" button in the settings on the "Common" tab.
+
+2)    On Windows, all functions from the standard library should begin with an underscore (for example, _printf). 
+
+3)    Before debugging make all functions formed frames (mov ebp, esp or mov rbp, rsp). This rule should be done for all functions, including main. If this condition is not met, the correct work of the debugger is not guaranteed. 
+
+4)    Program code should be contained only in ".text" section (".code" for MASM). If this condition is not met, the correct work of the debugger is not guaranteed. 
+
+5)    If you want to include a file in program, it should be placed in the folder for include files - "Linux/share/sasm/include/" ("/usr/share/sasm/include/" after installation) in Linux and "Windows/include" ("{program folder after installation}/include/") in Windows. However, if above method doesn't work (MASM or any non-standard configuration), you can specify the full path to the file. 
+
+6)    If errors occur during building, check the options on the "Building" tab in the settings. To correct the error, you can try to install one of the alternative configurations of the assembly from "Building system settings" in this guide. You can also configure SASM to work with non-standard assemblers, linkers by specifying the path and the options for them. Description of the format options are also located in "Building system settings" chapter. 
+
+7)    If something still does not work, but worked before, try to use the "Reset all" button in the settings on the "Common" tab. 
   
 Wishes and reports send to e-mail: Dman1095@gmail.com or left on GitHub issues. 
+
 More information and new versions of SASM see on the site: http://dman95.github.io/SASM/ 
