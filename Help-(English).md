@@ -56,6 +56,8 @@ Check the "Disable linking" is used when building a program to run the linker is
 
 In the "Assembly options" and "Linking options" fields you can specify options, passed assembler and linker respectively. In options you can specify string variables, which will be replaced with the names of the respective files. 
 
+In the "Object file name" field you can specify name for temporary output object file, which replace $PROGRAM.OBJ$ variable. This option is needed for linkers which determines file format using file name extension (e.g., golink). 
+
 Let's consider such variables: 
 
 $SOURCE$ - Input file with source code
@@ -72,7 +74,21 @@ Thus, by setting options on the "Build" tab, you can change the assembler and th
 
 ### Linker additional configurations:
  
-Sometimes it is necessary to use the ld linker instead of gcc (for example, to compile the program with start entry point). In Windows, it is needed to replace the end of the path to the linker from "MinGW/bin/gcc.exe" to "MinGW/mingw32/bin/ld.exe" (or "MinGW64/bin/gcc.exe" to "MinGW64/x86_64-w64-mingw32/bin/ld.exe" for 64-bit mode). In Linux, just replace "gcc" to "ld". This linker options should be replaced by "$PROGRAM.OBJ$ -g -o $PROGRAM$". 
+Sometimes it is necessary to use the ld linker instead of gcc (for example, to compile the program with start entry point). 
+
+In Windows, it is needed to replace the end of the path to the linker from "MinGW/bin/gcc.exe" to "MinGW/mingw32/bin/ld.exe" (or "MinGW64/bin/gcc.exe" to "MinGW64/x86_64-w64-mingw32/bin/ld.exe" for 64-bit mode). 
+
+In Linux, just replace "gcc" to "ld". 
+
+This linker options should be replaced by "$PROGRAM.OBJ$ -g -o $PROGRAM$". 
+
+
+Also SASM partially supports golink linker (only for building and running, not for debugging). 
+
+To enable it you should specify path to golink.exe and linker options "$PROGRAM.OBJ$ /fo $PROGRAM$ /console /debug coff /entry:<YOUR ENTRY> <DLLS>". 
+
+Also it is needed to set "Object file name" to "program.obj". 
+
 
 ### Assembler additional configurations: 
 We describe the configuration in the table. The first column shows configuration's assembler. The second - assembly options. Third - linker (standard gcc with its options, the above ld, disable linking, link.exe for MASM with the appropriate options). If the text is enclosed in braces, you can choose any one of the separated by a vertical bar. 
