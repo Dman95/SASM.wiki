@@ -95,7 +95,7 @@ We describe the configuration in the table. The first column shows configuration
 
 Assembler Assembly options Linker
 
-NASM "-g -f {win32|win64|elf} $SOURCE$ -l $LSTOUTPUT$ -o $PROGRAM.OBJ$" {gcc|ld}
+NASM "-f {win32|win64|elf} $SOURCE$ -l $LSTOUTPUT$ -o $PROGRAM.OBJ$" {gcc|ld}
 
 GAS "$SOURCE$ -o $PROGRAM.OBJ$ --{32|64} -a=$LSTOUTPUT$" {gcc|ld}
 
