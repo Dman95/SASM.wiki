@@ -14,14 +14,21 @@ Starting from version 3.0 you can choose one of four assemblers - NASM, MASM, GA
 All assemblers (excluding MASM) are included in SASM (on Linux they should be installed) and you can use they right away after their choice. MASM assembler can not be included in the assembly because of its license. To use it, you should install MASM on your computer from site http://www.masm32.com/ and specify path to MASM assembler (ml.exe, path usually "C:/masm32/bin/ml.exe") and to MASM linker (link.exe, path usually "C:/masm32/bin/link.exe") in according fields on "Build" tab in settings.
 
 SASM contains folder for include files - "Linux/share/sasm/include/" ("/usr/share/sasm/include/" if SASM was installed) on Linux and on the path "Windows/include/" ("{folder where SASM was installed}/include/") in Windows. But for MASM this folder does not work - in this case you should use absolute path to include files.
+
+## Code examples
+Working code examples for various assemblers including examples of using input/output functions and "io.inc" macros are contained in Projects folder along the path where SASM is installed (usually C:\Program Files (x86)\SASM on Windows, /usr/share/sasm on Linux).
   
 ## "io.inc" macro library for NASM 
-SASM includes crossplatform input/output library "io.inc". It contains I/O macro and 2 additional macro for NASM: CMAIN - entry point and CEXTERN for invoking functions, located in C language libraries ("CEXTERN printf" for example). Definitions of all macro you will see on SASM site: http://dman95.github.io/SASM/
+SASM includes crossplatform input/output library "io.inc". To use it you need to add directive %include "io.inc" (%include "io64.inc" for x64) to the beginning of your program. Definitions of all macro you will see on SASM site: http://dman95.github.io/SASM/
+
+## Input/output functions for NASM (x86)
+Another simple ability to use input/output in NASM is input/output functions corresponding to aforementioned macros (work only for x86 NASM projects).
+To use them you need to declare the desired functions with a directive extern <function name>, put the arguments into the registers according to the table below, and call the functions using call instruction. Definitions of all functions you will see on SASM site: http://dman95.github.io/SASM/
   
 ## A little bit about the debugger: 
 As the debugger SASM used gdb. In the distribution under Windows it included in the package. In Linux, you must install this package. 
 Attention! Before debugging make all functions formed frames (mov ebp, esp). This rule should be done for all functions, including main. 
-Also, if gcc used as a linker, then the program entry point should be marked with global label _main (Windows) or main (Linux) or CMAIN from "io.inc". Otherwise entry point should be marked with start label. Other labels for the entry point can not be used. 
+Also, if gcc used as a linker, then the program entry point should be marked with global label main (_main for x86 GAS/FASM projects on Windows). Otherwise entry point should be marked with start label. Other labels for the entry point can not be used. 
 Program code should be contained only in ".text" section (".code" for MASM). If you use other names for the code section, then the debugger correct work is not guaranteed.
 To run the debugger click "Debug" item in "Debug" menu or press F5. Now you can debug your program. 
 * You can toggle breakpoint, clicking on line number or pressing F8 with cursor on line number, on which you want to suspend your program execution. 
@@ -37,7 +44,7 @@ To set value to variable or register you should enter "p" before assignment oper
   
 ## Implementation: 
 ### Windows 
-As NASM compiler used nasm 2.11.02, as linker - gcc 4.6.2 from MinGW (gcc 4.8.1 from MinGW64 in x64 mode) or ld 2.22 from MinGW (ld 2.23.2 from MinGW64 in x64 mode). 
+As NASM compiler used nasm 2.15.05, as linker - gcc 4.6.2 from MinGW (gcc 4.8.1 from MinGW64 in x64 mode) or ld 2.22 from MinGW (ld 2.23.2 from MinGW64 in x64 mode). 
 Also SASM 3.0 and greater contains fasm 1.71.39 and gas 2.23.1 from MinGW (gas 2.23.2 from MinGW64). 
 Also SASM contains gdb debugger from MinGW and "io.inc" macro library. 
 On Windows SASM is ready for work immediately after installation.
@@ -109,19 +116,17 @@ MASM "/nologo /Sn /Sa /c /coff /Fo$PROGRAM.OBJ$ /Fl$LSTOUTPUT$ $SOURCE$" link.ex
 ## Troubleshooting: 
 If you have something does not work, check the following items: 
 
-1)    If gcc used as a linker, then the program entry point should be marked with global label _main (Windows) or main (Linux) or CMAIN from "io.inc" (see initial text). Otherwise entry point should be marked with start label. 
+1)    If gcc used as a linker, then the program entry point should be marked with global label main (_main for x86 GAS/FASM projects on Windows). Otherwise entry point should be marked with start label.
 
-2)    On Windows, all functions from the standard library should begin with an underscore (for example, _printf). 
+2)    Before debugging make all functions formed frames (mov ebp, esp or mov rbp, rsp). This rule should be done for all functions, including main. If this condition is not met, the correct work of the debugger is not guaranteed. 
 
-3)    Before debugging make all functions formed frames (mov ebp, esp or mov rbp, rsp). This rule should be done for all functions, including main. If this condition is not met, the correct work of the debugger is not guaranteed. 
+3)    Program code should be contained only in ".text" section (".code" for MASM). If this condition is not met, the correct work of the debugger is not guaranteed. 
 
-4)    Program code should be contained only in ".text" section (".code" for MASM). If this condition is not met, the correct work of the debugger is not guaranteed. 
+4)    If you want to include a file in program, it should be placed in the folder for include files - "Linux/share/sasm/include/" ("/usr/share/sasm/include/" after installation) in Linux and "Windows/include" ("{program folder after installation}/include/") in Windows. However, if above method doesn't work (MASM or any non-standard configuration), you can specify the full path to the file. 
 
-5)    If you want to include a file in program, it should be placed in the folder for include files - "Linux/share/sasm/include/" ("/usr/share/sasm/include/" after installation) in Linux and "Windows/include" ("{program folder after installation}/include/") in Windows. However, if above method doesn't work (MASM or any non-standard configuration), you can specify the full path to the file. 
+5)    If errors occur during building, check the options on the "Building" tab in the settings. To correct the error, you can try to install one of the alternative configurations of the assembly from "Building system settings" in this guide. You can also configure SASM to work with non-standard assemblers, linkers by specifying the path and the options for them. Description of the format options are also located in "Building system settings" chapter. 
 
-6)    If errors occur during building, check the options on the "Building" tab in the settings. To correct the error, you can try to install one of the alternative configurations of the assembly from "Building system settings" in this guide. You can also configure SASM to work with non-standard assemblers, linkers by specifying the path and the options for them. Description of the format options are also located in "Building system settings" chapter. 
-
-7)    If something still does not work, but worked before, try to use the "Reset all" button in the settings on the "Common" tab. 
+6)    If something still does not work, but worked before, try to use the "Reset all" button in the settings on the "Common" tab. 
   
 Wishes and reports send to e-mail: Dman1095@gmail.com or left on GitHub issues. 
 
